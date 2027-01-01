@@ -52,7 +52,7 @@ export function wireAuth(onSignedIn){
     message('');
     try {
       const { data, error } = mode === 'up'
-        ? await supabase.auth.signUp({ email, password, options:{ emailRedirectTo: location.origin } })
+        ? await supabase.auth.signUp({ email, password, options:{ emailRedirectTo: location.origin + location.pathname } })
         : await supabase.auth.signInWithPassword({ email, password });
       if (error) return message(explain(error));
       $('#authPassword').value = '';

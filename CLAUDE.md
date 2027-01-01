@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-This repository (private, `yousrahashem69-code/Yousra-Work`) holds one project per folder. So far there is one: `flowlane/`. Run every command below inside that folder; all paths below are relative to it.
+This repository (public, `yousrahashem69-code/Yousra-Work`; never commit secrets or private data) holds one project per folder. So far there is one: `flowlane/`. Run every command below inside that folder; all paths below are relative to it.
 
 Flowlane is a Kanban project-management web app in plain JavaScript (ES modules), built with Vite. Supabase provides sign-in and storage. There is no UI framework, linter or test suite. Google Fonts supplies Inter and Sora.
 
@@ -16,6 +16,8 @@ Flowlane is a Kanban project-management web app in plain JavaScript (ES modules)
 - `npm run dev`: development server at http://localhost:5173
 - `npm run build`: production files in `dist/`
 - `npm run preview`: serves the built files at http://localhost:4173
+
+Every push to `main` builds the app and publishes it at https://yousrahashem69-code.github.io/Yousra-Work/ (GitHub Pages, `.github/workflows/deploy.yml`). `base: './'` in `vite.config.js` keeps paths relative because the site is in a subfolder; do not use paths that start with `/` in the code.
 
 ## Architecture
 
