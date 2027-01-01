@@ -1,6 +1,6 @@
 import { board, ui } from './state.js';
 import { PRIORITY_RANK, member } from './constants.js';
-import { daysUntil } from './utils.js';
+import { daysUntil, isDone } from './utils.js';
 
 /* ============================================================
    FILTERING / SORTING
@@ -21,7 +21,7 @@ function matchesFilters(t){
     if (ui.due !== 'none'){
       if (!t.due) return false;
       const diff = daysUntil(t.due);
-      if (ui.due === 'overdue' && !(diff < 0)) return false;
+      if (ui.due === 'overdue' && (diff >= 0 || isDone(t))) return false;
       if (ui.due === 'today'   && diff !== 0)  return false;
       if (ui.due === 'week'    && !(diff >= 0 && diff <= 7)) return false;
     }
